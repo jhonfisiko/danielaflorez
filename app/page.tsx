@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { 
   Mail, Phone, MapPin, Car, Award, ChevronRight, Zap, 
   CheckCircle2, TrendingUp, ShieldCheck, Microscope, 
-  PieChart, Download, MousePointer2 
+  PieChart, Download, MousePointer2, FlaskConical, Binary, Activity
 } from 'lucide-react';
 
 // Componente para las tarjetas de metodología con detección de scroll
@@ -15,11 +15,10 @@ const StepCard = ({ item }: { item: { step: string, title: string, desc: string 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Si la tarjeta está cerca del centro de la pantalla, se activa
         setIsActive(entry.isIntersecting);
       },
       {
-        threshold: 0.6, // Se activa cuando el 60% de la tarjeta es visible
+        threshold: 0.6,
         rootMargin: "-10% 0px -10% 0px" 
       }
     );
@@ -58,10 +57,10 @@ const StepCard = ({ item }: { item: { step: string, title: string, desc: string 
 
 export default function PortfolioDaniela() {
   const metodologias = [
-    { step: "01", title: "AUDITORÍA", desc: "Evaluación exhaustiva de KPIs y detección de cuellos de botella." },
-    { step: "02", title: "SANIDAD", desc: "Blindaje de bioseguridad y planes sanitarios preventivos." },
-    { step: "03", title: "NUTRICIÓN", desc: "Ajuste de dietas de precisión para maximizar conversión." },
-    { step: "04", title: "GERENCIA", desc: "Análisis financiero y proyecciones de retorno de inversión." }
+    { step: "01", title: "AUDITORÍA", desc: "Evaluación exhaustiva de KPIs y detección de cuellos de botella en granjas de ciclo completo." },
+    { step: "02", title: "SANIDAD", desc: "Blindaje de bioseguridad, planes preventivos y protocolos de inmunocastración." },
+    { step: "03", title: "NUTRICIÓN", desc: "Planeación de alimentación por fases para maximizar la conversión cárnica." },
+    { step: "04", title: "GENÉTICA", desc: "Extracción, análisis y procesamiento de semen de alta calidad." }
   ];
 
   return (
@@ -89,7 +88,7 @@ export default function PortfolioDaniela() {
               DANIELA <span className="text-emerald-400">FLOREZ</span>
             </h1>
             <p className="text-xl md:text-3xl text-emerald-50/80 font-light tracking-[0.2em] uppercase">
-              Zootecnista · Gerencia Porcina · Optimización
+              Zootecnista · Experta en Ciclo Completo
             </p>
           </div>
           
@@ -98,7 +97,7 @@ export default function PortfolioDaniela() {
               <Car size={18} className="text-emerald-400" /> MOVILIDAD NACIONAL
             </span>
             <span className="flex items-center gap-3 bg-white/10 backdrop-blur-xl px-6 py-3 rounded-2xl text-white border border-white/10 text-sm font-bold">
-              <ShieldCheck size={18} className="text-emerald-400" /> BIOSEGURIDAD 360°
+              <Microscope size={18} className="text-emerald-400" /> LABORATORIO SEMINAL
             </span>
           </div>
         </div>
@@ -109,9 +108,9 @@ export default function PortfolioDaniela() {
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
           {[
             { icon: <TrendingUp size={32} />, val: "+Eficiencia", lab: "Conversión Alimenticia" },
-            { icon: <Microscope size={32} />, val: "99%", lab: "Estatus Sanitario" },
+            { icon: <Binary size={32} />, val: "Análisis", lab: "Estadística de Parámetros" },
             { icon: <PieChart size={32} />, val: "-Costos", lab: "Optimización Operativa" },
-            { icon: <Award size={32} />, val: "Gerencia", lab: "Toma de Decisiones" }
+            { icon: <Activity size={32} />, val: "Ciclo", lab: "Gestión Integral" }
           ].map((stat, i) => (
             <div key={i} className="group cursor-default text-center">
               <div className="mb-4 text-emerald-400 group-hover:scale-110 transition-transform flex justify-center italic">
@@ -136,7 +135,7 @@ export default function PortfolioDaniela() {
                   <span className="text-emerald-500 underline decoration-4 underline-offset-8">PRO</span>
                 </h2>
                 <p className="text-slate-500 text-lg leading-relaxed text-center md:text-left">
-                  Liderando la evolución porcina mediante gestión técnica rigurosa y análisis de datos.
+                  Especialista en granjas de **ciclo completo**, gestionando desde la genética seminal hasta el producto final.
                 </p>
               </div>
             </div>
@@ -145,11 +144,14 @@ export default function PortfolioDaniela() {
               <div className="group relative pl-12 border-l-4 border-emerald-500 py-2">
                 <div className="absolute -left-[14px] top-4 w-6 h-6 bg-white border-4 border-emerald-500 rounded-full group-hover:bg-emerald-500 transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
                 <div className="space-y-4">
-                  <h3 className="text-4xl font-black tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors">Zootecnista de Producción</h3>
-                  <p className="text-emerald-600 font-bold uppercase tracking-widest text-sm bg-emerald-50 w-fit px-3 py-1 rounded-md">La Cava del Cerdo | 2024 - Actual</p>
-                  <p className="text-slate-600 text-xl leading-relaxed font-light">
-                    Administración integral de procesos productivos. Control de inventarios y optimización de la rentabilidad porcina.
-                  </p>
+                  <h3 className="text-4xl font-black tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors">Administración Técnica</h3>
+                  <p className="text-emerald-600 font-bold uppercase tracking-widest text-sm bg-emerald-50 w-fit px-3 py-1 rounded-md">Granja Santana (Ciclo Completo) | 2024 - Actual</p>
+                  <ul className="text-slate-600 text-xl leading-relaxed font-light space-y-2">
+                    <li>• Procesamiento y extracción de semen en laboratorio propio.</li>
+                    <li>• Aplicación de protocolos de <strong>inmunocastración</strong> para calidad superior.</li>
+                    <li>• Análisis estadístico avanzado de parámetros productivos.</li>
+                    <li>• Planeación nutricional estratégica por fases.</li>
+                  </ul>
                 </div>
               </div>
 
@@ -157,16 +159,16 @@ export default function PortfolioDaniela() {
                 <div className="absolute -left-[10px] top-4 w-4 h-4 bg-white border-2 border-slate-300 rounded-full group-hover:border-emerald-400" />
                 <h3 className="text-2xl font-bold text-slate-400 group-hover:text-slate-900 transition-colors italic">Práctica Asistencial Porcinos</h3>
                 <p className="text-slate-400 font-bold mb-4 uppercase text-xs tracking-widest">Granja Botana</p>
-                <p className="text-slate-400 italic font-light leading-relaxed">Optimización de protocolos de inseminación y sanidad animal.</p>
+                <p className="text-slate-400 italic font-light leading-relaxed">Asistencia técnica en reproducción y sanidad preventiva.</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* METODOLOGÍA ACTUALIZADA (CAMBIA DE COLOR AL BAJAR) */}
+        {/* METODOLOGÍA ACTUALIZADA */}
         <section className="py-24 bg-slate-50 -mx-6 px-6 rounded-[4rem] relative z-20 shadow-inner">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-5xl font-black tracking-tighter mb-16 text-center italic uppercase">Mi Metodología</h2>
+            <h2 className="text-5xl font-black tracking-tighter mb-16 text-center italic uppercase">Gestión de Precisión</h2>
             <div className="grid md:grid-cols-4 gap-8">
               {metodologias.map((item) => (
                 <StepCard key={item.step} item={item} />
@@ -175,6 +177,8 @@ export default function PortfolioDaniela() {
           </div>
         </section>
 
+        {/* ... (Resto del componente: Descarga de CV, Contacto Final y Footer se mantienen igual) ... */}
+        
         {/* DESCARGA DE CV */}
         <section className="flex flex-col items-center space-y-8 py-10">
           <div className="flex items-center gap-2 text-slate-400">
